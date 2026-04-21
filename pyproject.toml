@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metin-benzerlik"
+version = "1.2.3"
+description = "Multi-layer text similarity with SQLite persistence (no third-party similarity libraries)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "KralAthena" }]
+keywords = ["similarity", "sqlite", "nlp-free", "text-analysis", "cli", "jsonl"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/KralAthena/metin-benzerlik"
+Repository = "https://github.com/KralAthena/metin-benzerlik"
+Documentation = "https://github.com/KralAthena/metin-benzerlik/blob/main/docs/USER_GUIDE.md"
+Changelog = "https://github.com/KralAthena/metin-benzerlik/blob/main/CHANGELOG.md"
+Issues = "https://github.com/KralAthena/metin-benzerlik/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.6",
+  "mypy>=1.8",
+  "hypothesis>=6.92",
+]
+
+[project.scripts]
+metin-benzerlik = "metin_benzerlik.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["metin_benzerlik*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+src = ["metin_benzerlik", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.coverage.run]
+source = ["metin_benzerlik"]
+branch = true
+omit = ["metin_benzerlik/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 73
+show_missing = true
+exclude_lines = [
+  "pragma: no cover",
+  "if __name__ == .__main__.:",
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+ignore_errors = true
